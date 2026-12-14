@@ -22,9 +22,9 @@ Flight::route('/test-db', function () {
 });
 
 // Route d'accueil
-/*Flight::route('/', function () {
+Flight::route('/', function () {
     echo "Flight fonctionne ";
-});*/
+});
 
 // Démarrer Flight
 Flight::start();
