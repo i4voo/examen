@@ -65,3 +65,26 @@ CREATE TABLE panne_moto (
     description TEXT,
     CHECK (date_fin IS NULL OR date_fin >= date_debut)
 );
+
+CREATE TABLE parametre_salaire (
+    id_parametre INT PRIMARY KEY AUTO_INCREMENT,
+    date_debut_effet DATE NOT NULL,
+    taux_inferieur REAL NOT NULL CHECK (taux_inferieur >= 0 AND taux_inferieur <= 1),
+    taux_superieur REAL NOT NULL CHECK (taux_superieur >= 0 AND taux_superieur <= 1)
+);
+
+
+CREATE TABLE salaire_journalier (
+    id_salaire INT PRIMARY KEY AUTO_INCREMENT,
+    date_jour TEXT NOT NULL,
+    id_livreur INT NOT NULL REFERENCES livreur(id_livreur),
+    id_moto INT NOT NULL REFERENCES moto(id_moto),
+    id_parametre INT NOT NULL REFERENCES parametre_salaire(id_parametre),
+    total_recette REAL NOT NULL,
+    versement_minimum_applique REAL NOT NULL,
+    taux_applique REAL NOT NULL,
+    montant_salaire REAL NOT NULL,
+    UNIQUE (date_jour, id_livreur)
+);
+
+
