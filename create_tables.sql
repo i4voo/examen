@@ -31,4 +31,9 @@ CREATE TABLE motos(
     nom VARCHAR(50)
  );
 
- 
+ CREATE TABLE distance (
+    id_distance INT PRIMARY KEY AUTO_INCREMENT,
+    id_depot    INT NOT NULL REFERENCES depot(id_depot),
+    id_zone     INT NOT NULL REFERENCES zone_livraison(id_zone),
+    distance_km DECIMAL(10, 2) NOT NULL
+);
