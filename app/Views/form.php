@@ -27,9 +27,8 @@
         <p>Date et Heure debut : <input type="datetime-local" name="debut"></p>
         <p>Date et Heure fin : <input type="datetime-local" name="fin"></p>
         <p>Montant de la recette : <input type="number" name="recette"></p>
-        
-            <p><input type="submit" value="Soumettre"></p>
-    
-</form>
+        <p>Montant du carburant : <input type="number" name="carburant"></p>
+        <p><input type="submit" value="Soumettre"></p>
+    </form>
 </body>
 </html>
