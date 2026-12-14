@@ -1,36 +1,24 @@
 <?php
 ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
 try {
     require_once __DIR__ . '/../vendor/autoload.php';
-    Flight::set('flight.views.path', __DIR__ . '/../app/Views');
+    require_once __DIR__ . '/../app/config/connexionDB.php';
+
+    $viewsPath = realpath(__DIR__ . '/../app/Views') ?: (__DIR__ . '/../app/Views');
+    Flight::set('flight.views.path', $viewsPath);
+
+    Flight::route('GET /test-db', function () {
+        $db = dbconnect();
+        echo "Connexion MySQL réussie !";
+    });
 
     Flight::route('GET /', function () {
         Flight::render('form');
     });
 
-<<<<<<< HEAD
-// Configuration des vues
-Flight::set('flight.views.path', __DIR__ . '/../app/Views');
-
-// Route de test MySQL
-Flight::route('/test-db', function () {
-
-    $db = dbconnect();
-
-    echo "Connexion MySQL réussie !";
-
-});
-
-// Route d'accueil
-Flight::route('/', function () {
-    echo "Flight fonctionne ";
-});
-
-// Démarrer Flight
-Flight::start();
-=======
     Flight::start();
 } catch (Throwable $e) {
     echo "<pre>";
@@ -39,4 +27,3 @@ Flight::start();
     echo $e->getTraceAsString();
     echo "</pre>";
 }
->>>>>>> d157e64 (form date debut)
