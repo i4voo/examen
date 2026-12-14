@@ -10,3 +10,12 @@ INSERT INTO livreurs (nom, prenom) VALUES
 ('Rajaonary', 'Feno'),
 ('Rakotomalala', 'Mamy');
 
+INSERT INTO depot (nom) VALUES
+('Depot Analakely'),
+('Depot Ankorondrano');
+
+INSERT INTO zone_livraison (nom) VALUES
+('Antaninarenina'),
+('Ivandry'),
+('Ambohijatovo'),
+('Andohalo');
