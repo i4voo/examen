@@ -56,3 +56,12 @@ CREATE TABLE tournee (
     montant_carburant REAL NOT NULL CHECK (montant_carburant >= 0),
     CHECK (date_heure_fin >= date_heure_debut)
 );
+
+CREATE TABLE panne_moto (
+    id_panne INT PRIMARY KEY AUTO_INCREMENT,
+    id_moto INT NOT NULL REFERENCES moto(id_moto),
+    date_debut DATE NOT NULL,
+    date_fin DATE,
+    description TEXT,
+    CHECK (date_fin IS NULL OR date_fin >= date_debut)
+);
