@@ -25,6 +25,8 @@
         </select></p>
 
         <p>Date et Heure debut : <input type="datetime-local" name="debut"></p>
+        <p>Date et Heure fin : <input type="datetime-local" name="fin"></p>
+        
             <p><input type="submit" value="Soumettre"></p>
     
 </form>
