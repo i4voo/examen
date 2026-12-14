@@ -37,3 +37,22 @@ CREATE TABLE motos(
     id_zone     INT NOT NULL REFERENCES zone_livraison(id_zone),
     distance_km DECIMAL(10, 2) NOT NULL
 );
+
+
+CREATE TABLE affectation_journaliere (
+    id_affectation INT PRIMARY KEY AUTO_INCREMENT,
+    date_jour DATE NOT NULL, 
+    id_moto INT NOT NULL REFERENCES moto(id_moto),
+    id_livreur INT NOT NULL REFERENCES livreur(id_livreur)
+);
+
+CREATE TABLE tournee (
+    id_tournee INT PRIMARY KEY AUTO_INCREMENT,
+    id_affectation INT NOT NULL REFERENCES affectation_journaliere(id_affectation),
+    id_distance INT NOT NULL REFERENCES distance(id_distance),
+    date_heure_debut DATE NOT NULL, 
+    date_heure_fin date NOT NULL,  
+    montant_recette REAL NOT NULL CHECK (montant_recette >= 0),
+    montant_carburant REAL NOT NULL CHECK (montant_carburant >= 0),
+    CHECK (date_heure_fin >= date_heure_debut)
+);
